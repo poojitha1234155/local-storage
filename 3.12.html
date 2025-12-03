@@ -1,0 +1,212 @@
+ <!DOCTYPE html>
+<html>
+<head>
+    <title>Register & Login System</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+        }
+        .box {
+            border: 2px solid black;
+            padding: 20px;
+            margin-bottom: 20px;
+            width: 300px;
+        }
+        button {
+            margin-top: 10px;
+            padding: 8px 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Register & Login System</h1>
+
+
+    <div class="box">
+        <h2>Register</h2>
+        <input id="reg_name" placeholder="Enter Name"><br><br>
+        <input id="reg_email" placeholder="Enter Email"><br><br>
+        <input id="reg_password" placeholder="Enter Password" type="password"><br><br>
+        <button onclick="registerUser()">Register</button>
+    </div>
+
+    <div class="box">
+        <h2>Login</h2>
+        <input id="login_email" placeholder="Enter Email"><br><br>
+        <input id="login_password" placeholder="Enter Password" type="password"><br><br>
+        <button onclick="loginUser()">Login</button>
+    </div>
+
+
+    <button onclick="logoutUser()">Logout</button>
+
+    <hr>
+
+   
+    <h2>Registered Users</h2>
+    <ul id="userList"></ul>
+
+
+
+<script>
+
+let users = JSON.parse(localStorage.getItem("users")) || [];
+let loggedInUser = null;
+
+
+function registerUser() {
+    let name = document.getElementById("reg_name").value;
+    let email = document.getElementById("reg_email").value;
+    let password = document.getElementById("reg_password").value;
+
+    if (!name || !email || !password) {
+        alert("All fields are required");
+        return;
+    }
+
+    let userObj = { name, email, password };
+
+    users.push(userObj);
+    localStorage.setItem("users", JSON.stringify(users));
+
+    alert("User Registered Successfully!");
+    showUsers();
+}
+
+
+function loginUser() {
+    let email = document.getElementById("login_email").value;
+    let password = document.getElementById("login_password").value;
+
+    let found = users.find(u => u.email === email && u.password === password);
+
+    if (found) {
+        loggedInUser = found.email;
+        sessionStorage.setItem("loggedIn", found.email);
+        alert("Login Success!");
+    } else {
+        alert("Invalid Credentials");
+    }
+}
+
+
+function logoutUser() {
+    sessionStorage.removeItem("loggedIn");
+    loggedInUser = null;
+    alert("Logout Successful");
+}
+
+
+function showUsers() {
+    let ul = document.getElementById("userList");
+    ul.innerHTML = "";
+
+    users.forEach(user => {
+        let li = document.createElement("li");
+        li.innerText = `${user.name} - ${user.email}`;
+        ul.appendChild(li);
+    });
+}
+
+showUsers();
+
+</script>
+
+</body>
+</html> 
+
+
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Output</title>
+</head>
+<body>
+    <p id="output"></p>
+
+<script>
+
+    // 1
+    localStorage.setItem("a", 10);
+    let value = localStorage.getItem("a");
+    document.getElementById("output").innerText = "output: " + value;
+    console.log(value);
+
+    // 2
+    localStorage.setItem("obj", JSON.stringify({a:1}));
+    console.log(localStorage.getItem("obj"));
+
+    // 3
+    localStorage.setItem("x", JSON.stringify([1,2]));
+    console.log(JSON.parse(localStorage.getItem("x"))[1]);
+
+    // 4
+    console.log(typeof localStorage);
+
+    // 5
+    let a = document.createElement("p");
+    console.log(a.tagName);
+
+    // 6
+    let div = document.createElement("div");
+    div.innerText = "<h1>Hello</h1>";
+    console.log(div.innerHTML);
+
+    // 7
+    console.log(document.body.firstChild.nodeType);
+
+    // 8
+    let c = "5";
+    let b = 2;
+    console.log(c + b);
+
+    // 9
+    console.log("5" - 2);
+
+    // 10
+    console.log([] == []);
+
+    // 11
+    console.log([] == 0);
+
+    // 12
+    console.log([1,2] + [3,4]);
+
+    // 13
+    console.log(typeof NaN);
+
+    // 14
+    let obj = {a:1};
+    let x = obj;
+    x.a = 5;
+    console.log(obj.a);
+
+    // 15
+    let d;
+    console.log(d);
+
+    // 16, 17
+    console.log(null == undefined);
+    console.log(null === undefined);
+
+    // 18
+    console.log([..."abc"].length);
+
+    // 19
+    let e = {name:"raj"};
+    let f = {...e};
+    f.name = "ram";
+    console.log(e.name);
+
+    // 20
+    console.log(typeof document);
+
+</script>
+
+</body>
+</html> -->
